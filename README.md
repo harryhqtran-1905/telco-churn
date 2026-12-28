@@ -1,6 +1,6 @@
 # Telco Churn
 
-This project explores customer churn and trains classification models on the Telco churn dataset.
+This project explores customer churn and trains classification models on the Telco churn dataset. The goal is to decide which customers should get a retention offer to make the most profit.
 
 ## Project layout
 
@@ -14,19 +14,24 @@ telco-churn/
 ├── notebooks/
 │   ├── 01_eda.ipynb
 │   └── 02_modeling.ipynb
-├── reports/figures/
+├── reports/
+│   ├── evaluation_writeup.md
+│   └── figures/reliability_oof.png
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-Run the notebooks in this order:
-
-1. `notebooks/01_eda.ipynb`
-2. `notebooks/02_modeling.ipynb`
-
-Open the `telco-churn` folder as the project root.
+| File | Purpose |
+|---|---|
+| `notebooks/01_eda.ipynb` | Load the raw data, explore churn patterns, and write the locked train/test split |
+| `notebooks/02_modeling.ipynb` | Set business assumptions, compare models, and evaluate on the test set |
+| `reports/evaluation_writeup.md` | Short summary of assumptions, test results, and the recommendation |
+| `reports/figures/reliability_oof.png` | Out-of-fold reliability diagram from model selection |
 
 ## Setup
+
+Open the `telco-churn` folder as the project root.
 
 Install the Python packages listed in `requirements.txt`:
 
@@ -70,6 +75,22 @@ print(np.__version__)
 print(matplotlib.__version__)
 print(sklearn.__version__)
 ```
+
+## Reproduce the analysis
+
+Run the notebooks in this order:
+
+1. `notebooks/01_eda.ipynb`
+2. `notebooks/02_modeling.ipynb`
+
+Both notebooks use `SEED = 42`. The EDA notebook writes:
+
+- `data/processed/train.csv`
+- `data/processed/test.csv`
+
+The modeling notebook uses that locked split. Keep the test set unused until the final evaluation.
+
+The current recommendation is in `reports/evaluation_writeup.md`: use `rf` at the 0.370 threshold, or `logreg` if the model must be easy to explain.
 
 ## File paths on macOS and Windows
 
