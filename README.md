@@ -15,6 +15,7 @@ telco-churn/
 │   ├── 01_eda.ipynb
 │   └── 02_modeling.ipynb
 ├── reports/figures/
+├── requirements.txt
 └── README.md
 ```
 
@@ -24,6 +25,51 @@ Run the notebooks in this order:
 2. `notebooks/02_modeling.ipynb`
 
 Open the `telco-churn` folder as the project root.
+
+## Setup
+
+Install the Python packages listed in `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+That file currently pins:
+
+```text
+pandas==3.0.1
+numpy==2.4.3
+matplotlib==3.10.8
+scikit-learn==1.8.0
+jupyter
+```
+
+`sklearn` is installed as the package `scikit-learn`.
+
+### Check versions
+
+Use the same environment as the notebook kernel.
+
+```bash
+python --version
+pip show pandas numpy matplotlib scikit-learn jupyter
+```
+
+Inside a notebook:
+
+```python
+import sys
+import pandas as pd
+import numpy as np
+import matplotlib
+import sklearn
+
+print(sys.version)
+print(pd.__version__)
+print(np.__version__)
+print(matplotlib.__version__)
+print(sklearn.__version__)
+```
 
 ## File paths on macOS and Windows
 
