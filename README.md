@@ -1,0 +1,101 @@
+# Telco Churn
+
+This project explores customer churn and trains classification models on the Telco churn dataset.
+
+## Project layout
+
+```text
+telco-churn/
+├── data/
+│   ├── raw/telco_churn.csv
+│   └── processed/
+│       ├── train.csv
+│       └── test.csv
+├── notebooks/
+│   ├── 01_eda.ipynb
+│   └── 02_modeling.ipynb
+├── reports/figures/
+└── README.md
+```
+
+Run the notebooks in this order:
+
+1. `notebooks/01_eda.ipynb`
+2. `notebooks/02_modeling.ipynb`
+
+Open the `telco-churn` folder as the project root.
+
+## File paths on macOS and Windows
+
+Notebooks load files with **relative paths**. Python resolves those paths from the kernel’s current working directory:
+
+```python
+import os
+print(os.getcwd())
+```
+
+That starting folder can differ by editor and by how the project is opened. A path that works in one setup can fail in another.
+
+### Working directory
+
+| Kernel start folder | Path to `train.csv` |
+|---|---|
+| parent of `telco-churn` | `telco-churn/data/processed/train.csv` |
+| `telco-churn` | `data/processed/train.csv` |
+| `telco-churn/notebooks` | `../data/processed/train.csv` |
+
+The notebooks currently use paths such as:
+
+```python
+df = pd.read_csv("telco-churn/data/raw/telco_churn.csv")
+train_df = pd.read_csv("telco-churn/data/processed/train.csv")
+test_df = pd.read_csv("telco-churn/data/processed/test.csv")
+```
+
+Those paths work when the kernel starts in the **parent folder** of `telco-churn`. If you open `telco-churn` itself, drop the `telco-churn/` prefix:
+
+```python
+df = pd.read_csv("data/raw/telco_churn.csv")
+train_df = pd.read_csv("data/processed/train.csv")
+test_df = pd.read_csv("data/processed/test.csv")
+```
+
+If `FileNotFoundError` appears, print `os.getcwd()` and match the path to that folder.
+
+### macOS vs Windows path style
+
+Full paths are machine-specific:
+
+- macOS: `/Users/<name>/.../telco-churn/data/processed/train.csv`
+- Windows: `C:\Users\<name>\...\telco-churn\data\processed\train.csv`
+
+Use relative paths, and write folder separators with `/` on both systems:
+
+```python
+train_df = pd.read_csv("data/processed/train.csv")
+```
+
+Avoid copying Windows paths that use `\`. In a Python string, `\` is an escape character.
+
+### Portable loading
+
+This helper finds `data/processed` from the current folder or any parent folder, on macOS and Windows:
+
+```python
+from pathlib import Path
+import pandas as pd
+
+def find_data_dir(start: Path = Path.cwd()) -> Path:
+    for folder in [start, *start.parents]:
+        candidate = folder / "data" / "processed"
+        if candidate.exists():
+            return candidate
+        candidate = folder / "telco-churn" / "data" / "processed"
+        if candidate.exists():
+            return candidate
+    raise FileNotFoundError("Could not find data/processed")
+
+data_dir = find_data_dir()
+train_df = pd.read_csv(data_dir / "train.csv")
+test_df = pd.read_csv(data_dir / "test.csv")
+```
