@@ -2,6 +2,15 @@
 
 This project explores customer churn and trains classification models on the Telco churn dataset. The goal is to decide which customers should get a retention offer to make the most profit.
 
+On the locked test set of 1,409 customers, the chosen `rf` model makes about **$3,611** at the 0.370 threshold. Contacting everyone loses about **$5,977**.
+
+## Data
+
+[Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+(Kaggle, user `blastchar`), originally from IBM Sample Data Sets.
+7,043 customers, 21 columns. The company is fictional, so the profit figures
+show the method and are not real business results.
+
 ## Project layout
 
 ```text
@@ -90,6 +99,6 @@ Both notebooks use `SEED = 42`. The EDA notebook writes:
 
 The modeling notebook uses that locked split. Keep the test set unused until the final evaluation.
 
-The current recommendation is in `reports/evaluation_writeup.md`: use `rf` at the 0.370 threshold, or `logreg` if the model must be easy to explain.
+The current recommendation is in `reports/evaluation_writeup.md`: use `rf` at the 0.370 threshold. `logreg` is the runner-up used for the test comparison.
 
 Both notebooks locate the project root automatically, so they can run from `telco-churn`, `telco-churn/notebooks`, or the folder above `telco-churn`.

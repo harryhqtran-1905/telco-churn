@@ -11,7 +11,8 @@ Decide which customers should get a retention offer to make the most profit.
 
 ## 3. Method
 - 80/20 stratified split; models compared on train with 5-fold CV
-- Chose `rf`, with `logreg` as the runner-up from a different model type
+- Chose `rf` as the one model to carry forward, because it had the highest out-of-fold profit at the 15% and 45% save rates
+- Kept `logreg` as the runner-up from a different model type, for the locked test comparison only
 - Probabilities were close to the diagonal, so no extra calibration
 
 ## 4. Test results
@@ -34,4 +35,4 @@ Decide which customers should get a retention offer to make the most profit.
 - I revised the assumptions after first seeing test results. The model choice did not change.
 
 ## 7. Recommendation
-Use `rf` at the 0.370 threshold, or `logreg` if it must be easy to explain. Run a small pilot to measure the save rate before a full rollout.
+Use `rf` at the 0.370 threshold. `logreg` stays the runner-up from the test comparison; it is not a second deployment choice. Run a small pilot to measure the save rate before a full rollout.
